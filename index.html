@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Venkat Rohith Boggavarapu — Portfolio</title>
+<meta name="description" content="CS Engineer, Data Analyst & ML Builder. Fresher based in Hyderabad, India." />
+<meta property="og:title" content="Venkat Rohith Boggavarapu — Portfolio" />
+<meta property="og:description" content="CS Engineer, Data Analyst & ML Builder. QWK 0.85 medical AI · 40% ETL efficiency · NLP 90%+ accuracy." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ── Reset & Base ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:      #0A0E1A;
+  --surf:    #111827;
+  --card:    #161D2F;
+  --bdr:     #1E2D4A;
+  --acc:     #3B82F6;
+  --teal:    #06B6D4;
+  --gold:    #F59E0B;
+  --green:   #10B981;
+  --text:    #E2E8F0;
+  --muted:   #64748B;
+  --sans:    'Space Grotesk', sans-serif;
+  --mono:    'JetBrains Mono', monospace;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.65; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ── Nav ──────────────────────────────────────────────────────────── */
+nav {
+  position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 60px;
+  background: rgba(10,14,26,0.88); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--bdr);
+}
+.nav-logo { font-family: var(--mono); font-size: 13px; color: var(--teal); letter-spacing: .08em; }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: .04em; transition: color .18s; }
+.nav-links a:hover { color: var(--text); }
+.nav-hire {
+  padding: 7px 18px; border-radius: 7px; font-size: 13px; font-weight: 600;
+  background: var(--acc); color: #fff; border: none; cursor: pointer; transition: background .2s;
+}
+.nav-hire:hover { background: #2563eb; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.hamburger span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: .3s; }
+
+/* ── Mobile nav ───────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; flex-direction: column; gap: 0; position: fixed; top: 60px; left: 0; right: 0; background: var(--surf); border-bottom: 1px solid var(--bdr); padding: 12px 0; }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 12px 24px; font-size: 15px; border-bottom: 1px solid var(--bdr); }
+  .nav-links a:last-child { border-bottom: none; }
+  .nav-hire { display: none; }
+  .hamburger { display: flex; }
+}
+
+/* ── Section base ─────────────────────────────────────────────────── */
+section { padding: 96px 48px; }
+@media (max-width: 700px) { section { padding: 72px 20px; } }
+.sec-label { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--teal); text-transform: uppercase; margin-bottom: 10px; }
+.sec-title { font-size: clamp(26px, 3.5vw, 40px); font-weight: 700; letter-spacing: -.022em; line-height: 1.12; margin-bottom: 44px; }
+
+/* ── Hero ─────────────────────────────────────────────────────────── */
+#hero {
+  min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+  padding: 110px 48px 72px; position: relative; overflow: hidden;
+}
+@media (max-width: 700px) { #hero { padding: 100px 20px 60px; } }
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(59,130,246,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,.035) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+.hero-glow {
+  position: absolute; top: 8%; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 420px; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(59,130,246,.11) 0%, transparent 68%);
+}
+.hero-inner { position: relative; z-index: 1; max-width: 860px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: var(--mono); font-size: 11px; color: var(--teal);
+  background: rgba(6,182,212,.07); border: 1px solid rgba(6,182,212,.22);
+  padding: 5px 16px; border-radius: 100px; margin-bottom: 28px; letter-spacing: .08em;
+}
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.35} }
+.hero-name { font-size: clamp(42px, 7vw, 82px); font-weight: 700; line-height: 1.03; letter-spacing: -.03em; margin-bottom: 10px; }
+.hero-name .dim { color: var(--muted); font-weight: 300; }
+.hero-role { font-size: clamp(17px, 2.2vw, 23px); color: var(--muted); font-weight: 400; margin-bottom: 26px; }
+.hero-role strong { color: var(--acc); font-weight: 600; }
+.hero-desc { font-size: 15px; color: var(--muted); max-width: 540px; line-height: 1.8; margin-bottom: 38px; }
+.ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-acc { padding: 12px 28px; border-radius: 8px; background: var(--acc); color: #fff; font-weight: 600; font-size: 14px; border: none; cursor: pointer; transition: background .2s, transform .14s; display: inline-block; }
+.btn-acc:hover { background: #2563eb; transform: translateY(-2px); }
+.btn-out { padding: 12px 28px; border-radius: 8px; background: transparent; color: var(--text); font-weight: 500; font-size: 14px; border: 1px solid var(--bdr); cursor: pointer; transition: border-color .2s, transform .14s; display: inline-block; }
+.btn-out:hover { border-color: var(--acc); transform: translateY(-2px); }
+.hero-stats { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--bdr); }
+.stat-n { font-family: var(--mono); font-size: 28px; font-weight: 700; color: var(--acc); line-height: 1; }
+.stat-l { font-size: 11px; color: var(--muted); margin-top: 5px; letter-spacing: .05em; }
+
+/* ── About ────────────────────────────────────────────────────────── */
+#about { background: var(--surf); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+@media (max-width: 800px) { .about-grid { grid-template-columns: 1fr; gap: 32px; } }
+.about-text { font-size: 15px; color: var(--muted); line-height: 1.85; }
+.about-text p + p { margin-top: 16px; }
+.about-text strong { color: var(--text); }
+.about-facts { display: flex; flex-direction: column; gap: 12px; }
+.fact { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--bdr); border-radius: 10px; padding: 14px 18px; }
+.fact-icon { font-size: 20px; flex-shrink: 0; }
+.fact-label { font-size: 11px; color: var(--muted); font-family: var(--mono); margin-bottom: 2px; }
+.fact-val { font-size: 13px; font-weight: 600; }
+
+/* ── Skills ───────────────────────────────────────────────────────── */
+#skills { background: var(--bg); }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.sk-card { background: var(--card); border: 1px solid var(--bdr); border-radius: 12px; padding: 22px; transition: border-color .2s, transform .2s; }
+.sk-card:hover { border-color: var(--acc); transform: translateY(-3px); }
+.sk-icon { font-size: 24px; margin-bottom: 10px; }
+.sk-title { font-weight: 600; font-size: 13px; margin-bottom: 10px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-family: var(--mono); font-size: 10px; padding: 3px 9px; border-radius: 4px; background: rgba(59,130,246,.07); border: 1px solid rgba(59,130,246,.18); color: var(--teal); }
+
+/* ── Experience ───────────────────────────────────────────────────── */
+#experience { background: var(--surf); }
+.exp-wrap { max-width: 860px; }
+.exp-card { background: var(--card); border: 1px solid var(--bdr); border-radius: 14px; padding: 34px; position: relative; overflow: hidden; }
+.exp-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--acc), var(--teal)); border-radius: 3px 0 0 3px; }
+.exp-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.exp-role { font-size: 19px; font-weight: 700; margin-bottom: 3px; }
+.exp-co { color: var(--acc); font-weight: 600; font-size: 13px; }
+.exp-date { font-family: var(--mono); font-size: 11px; color: var(--muted); background: var(--surf); padding: 5px 12px; border-radius: 6px; border: 1px solid var(--bdr); white-space: nowrap; }
+.exp-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.exp-list li { padding-left: 18px; position: relative; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.exp-list li::before { content: '▸'; position: absolute; left: 0; color: var(--acc); }
+.exp-list li strong { color: var(--text); }
+
+/* ── Projects ─────────────────────────────────────────────────────── */
+#projects { background: var(--bg); }
+.proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+.proj-card { background: var(--card); border: 1px solid var(--bdr); border-radius: 14px; padding: 26px; display: flex; flex-direction: column; transition: border-color .22s, transform .2s; }
+.proj-card:hover { border-color: var(--teal); transform: translateY(-4px); }
+.proj-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.proj-icon { font-size: 28px; }
+.badge { font-family: var(--mono); font-size: 10px; padding: 3px 10px; border-radius: 100px; font-weight: 500; }
+.b-ml  { background: rgba(245,158,11,.10); color: var(--gold); border: 1px solid rgba(245,158,11,.25); }
+.b-cv  { background: rgba(59,130,246,.10); color: var(--acc);  border: 1px solid rgba(59,130,246,.25); }
+.b-nlp { background: rgba(6,182,212,.10);  color: var(--teal); border: 1px solid rgba(6,182,212,.25); }
+.proj-title { font-size: 15px; font-weight: 700; margin-bottom: 9px; line-height: 1.3; }
+.proj-desc { font-size: 12px; color: var(--muted); line-height: 1.75; flex: 1; margin-bottom: 16px; }
+.proj-metric { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 10px; background: rgba(245,158,11,.07); color: var(--gold); border: 1px solid rgba(245,158,11,.18); padding: 4px 10px; border-radius: 6px; margin-bottom: 14px; }
+
+/* ── AI Certs ─────────────────────────────────────────────────────── */
+#ai-certs { background: var(--surf); }
+.certs-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 36px; }
+@media (max-width: 800px) { .certs-cols { grid-template-columns: 1fr; } }
+.tier-head { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; padding: 4px 12px; border-radius: 4px; display: inline-block; margin-bottom: 14px; }
+.t-free { color: var(--green); background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.2); }
+.t-audit { color: var(--gold); background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.2); }
+.cert-item { background: var(--card); border: 1px solid var(--bdr); border-radius: 10px; padding: 16px 18px; display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; transition: border-color .2s, transform .15s; }
+.cert-item:hover { transform: translateX(3px); }
+.cert-item.free:hover { border-color: var(--green); }
+.cert-item.audit:hover { border-color: var(--gold); }
+.cert-logo { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; border: 1px solid var(--bdr); }
+.cert-body { flex: 1; min-width: 0; }
+.cert-name { font-size: 12px; font-weight: 600; margin-bottom: 3px; line-height: 1.4; }
+.cert-prov { font-size: 10px; color: var(--muted); font-family: var(--mono); margin-bottom: 6px; }
+.cert-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+.pill { font-family: var(--mono); font-size: 9px; padding: 2px 7px; border-radius: 3px; }
+.p-free  { background: rgba(16,185,129,.08);  color: var(--green); border: 1px solid rgba(16,185,129,.2); }
+.p-time  { background: rgba(59,130,246,.08);  color: var(--acc);   border: 1px solid rgba(59,130,246,.2); }
+.p-lvl   { background: rgba(100,116,139,.08); color: var(--muted); border: 1px solid var(--bdr); }
+.cert-link { font-family: var(--mono); font-size: 10px; color: var(--teal); text-decoration: underline; white-space: nowrap; }
+.roadmap-tip { background: var(--card); border: 1px solid var(--bdr); border-left: 3px solid var(--acc); border-radius: 10px; padding: 18px 22px; font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 800px; }
+.roadmap-tip strong { color: var(--text); }
+
+/* ── Existing Certs ───────────────────────────────────────────────── */
+#certs { background: var(--bg); }
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.ex-card { background: var(--card); border: 1px solid var(--bdr); border-radius: 10px; padding: 18px 20px; display: flex; align-items: flex-start; gap: 12px; transition: border-color .2s; }
+.ex-card:hover { border-color: var(--gold); }
+.ex-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+.ex-name { font-size: 12px; font-weight: 600; line-height: 1.45; margin-bottom: 3px; }
+.ex-issuer { font-size: 10px; color: var(--muted); font-family: var(--mono); }
+
+/* ── Contact ──────────────────────────────────────────────────────── */
+#contact { background: var(--surf); }
+.contact-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+.contact-inner .sec-title { margin-bottom: 12px; }
+.contact-sub { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; }
+.contact-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.c-link { display: flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; background: var(--card); border: 1px solid var(--bdr); color: var(--text); font-size: 13px; font-weight: 500; transition: border-color .2s, transform .14s; }
+.c-link:hover { border-color: var(--acc); transform: translateY(-2px); }
+.c-link-icon { font-size: 17px; }
+
+/* ── Footer ───────────────────────────────────────────────────────── */
+footer { padding: 28px 48px; border-top: 1px solid var(--bdr); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 700px) { footer { padding: 20px; flex-direction: column; text-align: center; } }
+.footer-left { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-family: var(--mono); font-size: 11px; color: var(--muted); transition: color .2s; }
+.footer-links a:hover { color: var(--teal); }
+
+/* ── Scroll reveal ────────────────────────────────────────────────── */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .55s ease, transform .55s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────────────────────── -->
+<nav id="nav">
+  <div class="nav-logo">VRB.dev</div>
+  <div class="nav-links" id="navlinks">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#ai-certs">AI Certs</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:boggavarapurohith26@gmail.com" class="nav-hire">Hire Me</a>
+  <div class="hamburger" id="ham" onclick="toggleNav()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><div class="dot"></div> Open to Fresher Opportunities · Hyderabad, India</div>
+    <h1 class="hero-name">Venkat Rohith<br><span class="dim">Boggavarapu</span></h1>
+    <p class="hero-role">CS Engineer &nbsp;·&nbsp; <strong>Data Analyst</strong> &nbsp;·&nbsp; ML &amp; AI Builder</p>
+    <p class="hero-desc">Building intelligent systems and turning raw data into decisions. From CNN-based medical image classifiers to ETL pipelines — I ship things that work.</p>
+    <div class="ctas">
+      <a href="#projects" class="btn-acc">View Projects</a>
+      <a href="#contact" class="btn-out">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">0.85</div><div class="stat-l">QWK Score — Medical AI</div></div>
+      <div><div class="stat-n">40%</div><div class="stat-l">Pipeline Efficiency Gain</div></div>
+      <div><div class="stat-n">90%+</div><div class="stat-l">NLP Suggestion Accuracy</div></div>
+      <div><div class="stat-n">3</div><div class="stat-l">End-to-End AI Projects</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ─────────────────────────────────────────────────────────────── -->
+<section id="about">
+  <div class="sec-label reveal">About Me</div>
+  <h2 class="sec-title reveal">Building at the Intersection<br>of Data &amp; Intelligence</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Computer Science and Engineering graduate from <strong>GITAM University, Hyderabad</strong> with hands-on experience in Machine Learning, Data Analytics, and Software Development.</p>
+      <p>At NIT Warangal I automated ETL pipelines handling <strong>10,000+ records</strong>, cutting processing time by <strong>40%</strong>, and delivered <strong>5 executive dashboards</strong> that reduced reporting effort by 60%.</p>
+      <p>My final year project — a <strong>deep learning ensemble for medical image grading</strong> — achieved a QWK score of 0.85 on the PANDA dataset, placing it among top benchmarks for prostate cancer grading.</p>
+      <p>I am actively pursuing free AI certifications from Google, Microsoft, Kaggle, and fast.ai to stay sharp at the frontier of the field.</p>
+    </div>
+    <div class="about-facts reveal">
+      <div class="fact"><div class="fact-icon">🎓</div><div><div class="fact-label">Education</div><div class="fact-val">B.Tech CSE — GITAM University (2026)</div></div></div>
+      <div class="fact"><div class="fact-icon">📍</div><div><div class="fact-label">Location</div><div class="fact-val">Hyderabad, India</div></div></div>
+      <div class="fact"><div class="fact-icon">💼</div><div><div class="fact-label">Experience</div><div class="fact-val">Data Analyst Intern · NIT Warangal</div></div></div>
+      <div class="fact"><div class="fact-icon">🌐</div><div><div class="fact-label">Languages</div><div class="fact-val">English · Hindi · Telugu</div></div></div>
+      <div class="fact"><div class="fact-icon">🎯</div><div><div class="fact-label">Target Roles</div><div class="fact-val">Data Analyst · ML Engineer · BI Developer</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ─────────────────────────────────────────────────────────────── -->
+<section id="skills">
+  <div class="sec-label reveal">Technical Arsenal</div>
+  <h2 class="sec-title reveal">Skills &amp; Tools</h2>
+  <div class="skills-grid">
+    <div class="sk-card reveal"><div class="sk-icon">🧠</div><div class="sk-title">Machine Learning &amp; AI</div><div class="tags"><span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">scikit-learn</span><span class="tag">CNN</span><span class="tag">NLP</span><span class="tag">Ensemble Methods</span></div></div>
+    <div class="sk-card reveal"><div class="sk-icon">📊</div><div class="sk-title">Data Analytics</div><div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">SQL</span><span class="tag">Statistical Analysis</span></div></div>
+    <div class="sk-card reveal"><div class="sk-icon">📈</div><div class="sk-title">Visualisation &amp; BI</div><div class="tags"><span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">ETL Pipelines</span><span class="tag">KPI Dashboards</span></div></div>
+    <div class="sk-card reveal"><div class="sk-icon">💻</div><div class="sk-title">Programming &amp; Web</div><div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></div>
+    <div class="sk-card reveal"><div class="sk-icon">🛠️</div><div class="sk-title">Tools &amp; Platforms</div><div class="tags"><span class="tag">Git</span><span class="tag">Jupyter Notebook</span><span class="tag">Kaggle GPU</span><span class="tag">VS Code</span></div></div>
+    <div class="sk-card reveal"><div class="sk-icon">🗄️</div><div class="sk-title">Databases</div><div class="tags"><span class="tag">SQL</span><span class="tag">Database Management</span><span class="tag">Query Optimisation</span></div></div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ─────────────────────────────────────────────────────────── -->
+<section id="experience">
+  <div class="sec-label reveal">Work Experience</div>
+  <h2 class="sec-title reveal">Where I've Contributed</h2>
+  <div class="exp-wrap">
+    <div class="exp-card reveal">
+      <div class="exp-head">
+        <div><div class="exp-role">Data Analyst Intern</div><div class="exp-co">NIT Warangal — Warangal, India</div></div>
+        <div class="exp-date">May 2025 – Jun 2025</div>
+      </div>
+      <ul class="exp-list">
+        <li>Analyzed <strong>10,000+ records</strong> using SQL and Python, surfacing insights that informed <strong>3 key business decisions</strong>.</li>
+        <li>Automated ETL data pipelines, cutting processing time by <strong>40%</strong> and eliminating manual data errors.</li>
+        <li>Built <strong>5 Tableau dashboards</strong> for executive reporting, reducing manual reporting effort by <strong>60%</strong>.</li>
+        <li>Applied statistical analysis (Pandas, NumPy, SciPy) across <strong>4 datasets</strong> to identify revenue and operational trends.</li>
+        <li>Produced <strong>3 stakeholder reports</strong> with data-backed findings adopted directly into quarterly planning.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ───────────────────────────────────────────────────────────── -->
+<section id="projects">
+  <div class="sec-label reveal">Selected Work</div>
+  <h2 class="sec-title reveal">Projects</h2>
+  <div class="proj-grid">
+    <div class="proj-card reveal">
+      <div class="proj-top"><div class="proj-icon">🔬</div><span class="badge b-ml">Deep Learning</span></div>
+      <div class="proj-title">Prostate Cancer Grading — ISUP Classification</div>
+      <div class="proj-desc">CNN-based deep learning ensemble to classify prostate biopsy images across 6 ISUP grade categories. Built using DenseNet121, EfficientNetB0, and ResNet50 with tile-based WSI preprocessing on TensorFlow/Keras.</div>
+      <div class="proj-metric">🏆 QWK Score 0.85 on PANDA dataset</div>
+      <div class="tags"><span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">CNN</span><span class="tag">Ensemble</span><span class="tag">Kaggle GPU</span></div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-top"><div class="proj-icon">🚦</div><span class="badge b-cv">Computer Vision</span></div>
+      <div class="proj-title">Traffic Sign Recognition System</div>
+      <div class="proj-desc">End-to-end CNN pipeline classifying 43 traffic sign categories. Trained on 50,000+ images with augmentation, preprocessing, and iterative hyperparameter tuning across 20+ training cycles to maximise robustness.</div>
+      <div class="proj-metric">📊 43 categories · 50K+ training images</div>
+      <div class="tags"><span class="tag">CNN</span><span class="tag">Python</span><span class="tag">Augmentation</span><span class="tag">Image Processing</span></div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-top"><div class="proj-icon">✍️</div><span class="badge b-nlp">NLP</span></div>
+      <div class="proj-title">Auto Spell-Correction Tool</div>
+      <div class="proj-desc">Python NLP application detecting and correcting misspelled words using Levenshtein Distance and Bayesian probabilistic ranking to generate ranked, context-aware word suggestions with high accuracy.</div>
+      <div class="proj-metric">✅ 90%+ suggestion accuracy</div>
+      <div class="tags"><span class="tag">NLP</span><span class="tag">Python</span><span class="tag">Levenshtein</span><span class="tag">Probabilistic Models</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── AI CERTIFICATIONS ──────────────────────────────────────────────────── -->
+<section id="ai-certs">
+  <div class="sec-label reveal">Upskilling Roadmap</div>
+  <h2 class="sec-title reveal">Free AI Certifications</h2>
+  <div class="certs-cols">
+    <div class="reveal">
+      <div class="tier-head t-free">100% Free with Certificate</div>
+      <a class="cert-item free" href="https://grow.google/certificates/ai-essentials/" target="_blank" rel="noopener">
+        <div class="cert-logo" style="background:rgba(66,133,244,.1)">🔵</div>
+        <div class="cert-body"><div class="cert-name">Google AI Essentials</div><div class="cert-prov">Google · via Coursera</div><div class="cert-pills"><span class="pill p-free">Free</span><span class="pill p-time">~10 hrs</span><span class="pill p-lvl">Beginner</span></div></div>
+        <div class="cert-link">Enrol ↗</div>
+      </a>
+      <a class="cert-item free" href="https://learn.microsoft.com/en-us/training/challenges" target="_blank" rel="noopener">
+        <div class="cert-logo" style="background:rgba(0,120,212,.1)">🪟</div>
+        <div class="cert-body"><div class="cert-name">Microsoft AI Skills Challenge</div><div class="cert-prov">Microsoft Learn</div><div class="cert-pills"><span class="pill p-free">100% Free</span><span class="pill p-time">~8 hrs</span><span class="pill p-lvl">Beginner</span></div></div>
+        <div class="cert-link">Enrol ↗</div>
+      </a>
+      <a class="cert-item free" href="https://www.kaggle.com/learn" target="_blank" rel="noopener">
+        <div class="cert-logo" style="background:rgba(32,181,230,.1)">🐳</div>
+        <div class="cert-body"><div class="cert-name">Kaggle Learn — ML &amp; AI Courses</div><div class="cert-prov">Kaggle · 10+ micro-courses</div><div class="cert-pills"><span class="pill p-free">100% Free</span><span class="pill p-time">1–4 hrs each</span><span class="pill p-lvl">All Levels</span></div></div>
+        <div class="cert-link">Enrol ↗</div>
+      </a>
+      <a class="cert-item free" href="https://www.elementsofai.com/" target="_blank" rel="noopener">
+        <div class="cert-logo" style="background:rgba(16,185,129,.1)">🇫🇮</div>
+        <div class="cert-body"><div class="cert-name">Elements of AI</div><div class="cert-prov">University of Helsinki</div><div class="cert-pills"><span class="pill p-free">Free Certificate</span><span class="pill p-time">~15 hrs</span><span class="pill p-lvl">Beginner</span></div></div>
+        <div class="cert-link">Enrol ↗</div>
+      </a>
+      <a class="cert-item free" href="https://www.fast.ai/" target="_blank" rel="noopener">
+        <div class="cert-logo" style="background:rgba(239,68,68,.1)">⚡</div>
+        <div class="cert-body"><div class="cert-name">Practical Deep Learning for Coders</div><div class="cert-prov">fast.ai — Jeremy Howard</div><div class="cert-pills"><span class="pill p-free">100% Free</span><span class="pill p-time">~30 hrs</span><span class="pill p-lvl">Intermediate</span></div></div>
+        <div class="cert-link">Start ↗</div>
+      </a>
+    </div>
+    <div class="reveal">
+      <div class="tier-head t-audit">Free to Learn · Paid Certificate</div>
+      <a class="cert-item audit" href="https://www.coursera.org/learn/ai-for-everyone" target="_blank" rel="noopener">
+        <div class="cert-logo" style="background:rgba(245,158,11,.1)">📘</div>
+        <div class="cert-body"><div class="cert-name">AI for Everyone — Andrew Ng</div><div class="cert-prov">DeepLearning.AI · Coursera</div><div class="cert-pills"><span class="pill p-free">Free Audit</span><span class="pill p-time">~6 hrs</span><span class="pill p-lvl">Beginner</span></div></div>
+        <div class="cert-link">Audit ↗</div>
+      </a>
+      <a class="cert-item audit" href="https://www.coursera.org/learn/prompt-engineering" target="_blank" rel="noopener">
+        <div class="cert-logo" style="background:rgba(245,158,11,.1)">💬</div>
+        <div class="cert-body"><div class="cert-name">Prompt Engineering for ChatGPT</div><div class="cert-prov">DeepLearning.AI · Coursera</div><div class="cert-pills"><span class="pill p-free">Free Audit</span><span class="pill p-time">~4 hrs</span><span class="pill p-lvl">Beginner</span></div></div>
+        <div class="cert-link">Audit ↗</div>
+      </a>
+      <a class="cert-item audit" href="https://www.coursera.org/professional-certificates/ibm-data-science" target="_blank" rel="noopener">
+        <div class="cert-logo" style="background:rgba(30,64,175,.1)">🔷</div>
+        <div class="cert-body"><div class="cert-name">IBM AI Fundamentals</div><div class="cert-prov">IBM · Coursera</div><div class="cert-pills"><span class="pill p-free">Free Audit</span><span class="pill p-time">~20 hrs</span><span class="pill p-lvl">Beginner–Mid</span></div></div>
+        <div class="cert-link">Audit ↗</div>
+      </a>
+      <a class="cert-item audit" href="https://www.edx.org/learn/artificial-intelligence/harvard-university-cs50-s-introduction-to-artificial-intelligence-with-python" target="_blank" rel="noopener">
+        <div class="cert-logo" style="background:rgba(161,0,71,.1)">🎓</div>
+        <div class="cert-body"><div class="cert-name">Harvard CS50 — Intro to AI with Python</div><div class="cert-prov">Harvard · edX</div><div class="cert-pills"><span class="pill p-free">Free Audit</span><span class="pill p-time">~40 hrs</span><span class="pill p-lvl">Intermediate</span></div></div>
+        <div class="cert-link">Audit ↗</div>
+      </a>
+      <a class="cert-item audit" href="https://cloudskillsboost.google/paths/118" target="_blank" rel="noopener">
+        <div class="cert-logo" style="background:rgba(52,168,83,.1)">☁️</div>
+        <div class="cert-body"><div class="cert-name">Google Cloud Generative AI Learning Path</div><div class="cert-prov">Google Cloud Skills Boost</div><div class="cert-pills"><span class="pill p-free">Free Badge</span><span class="pill p-time">~5 hrs</span><span class="pill p-lvl">Beginner</span></div></div>
+        <div class="cert-link">Start ↗</div>
+      </a>
+    </div>
+  </div>
+  <div class="roadmap-tip reveal">
+    <strong>Suggested order:</strong> Start with <strong>Kaggle Learn (Intro to ML + Pandas)</strong> — 2–3 hrs, directly builds on your existing Python skills. Then <strong>Google AI Essentials</strong> for a LinkedIn-worthy credential. Then <strong>Microsoft AI Skills Challenge</strong> (100% free certificate). Finally tackle <strong>fast.ai</strong> for deep learning depth that pairs perfectly with your CNN projects.
+  </div>
+</section>
+
+<!-- ── EXISTING CERTS ──────────────────────────────────────────────────────── -->
+<section id="certs">
+  <div class="sec-label reveal">Credentials</div>
+  <h2 class="sec-title reveal">Current Certifications</h2>
+  <div class="ex-grid">
+    <div class="ex-card reveal"><div class="ex-icon">📊</div><div><div class="ex-name">Data Visualisation: Empowering Business with Effective Insights</div><div class="ex-issuer">Tata Group · Job Simulation</div></div></div>
+    <div class="ex-card reveal"><div class="ex-icon">☁️</div><div><div class="ex-name">Solutions Architecture Job Simulation</div><div class="ex-issuer">Industry Simulation</div></div></div>
+    <div class="ex-card reveal"><div class="ex-icon">🔍</div><div><div class="ex-name">Data Analytics Job Simulation</div><div class="ex-issuer">Industry Simulation</div></div></div>
+    <div class="ex-card reveal"><div class="ex-icon">📋</div><div><div class="ex-name">Project Management Job Simulation</div><div class="ex-issuer">Industry Simulation</div></div></div>
+    <div class="ex-card reveal"><div class="ex-icon">🏅</div><div><div class="ex-name">Data Analyst Certification</div><div class="ex-issuer">OneRoadmap · CERT-089326B8</div></div></div>
+  </div>
+</section>
+
+<!-- ── CONTACT ────────────────────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="sec-label reveal" style="text-align:center">Let's Connect</div>
+    <h2 class="sec-title reveal" style="text-align:center;margin-bottom:12px">Open to Opportunities</h2>
+    <p class="contact-sub reveal">Actively seeking fresher roles in Data Analytics, Machine Learning, and Software Development. Reach out — I'd love to talk.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:boggavarapurohith26@gmail.com" class="c-link"><span class="c-link-icon">📧</span> boggavarapurohith26@gmail.com</a>
+      <a href="https://www.linkedin.com/in/venkat-rohith-boggavarapu" target="_blank" rel="noopener" class="c-link"><span class="c-link-icon">💼</span> LinkedIn Profile</a>
+      <a href="tel:+917842727802" class="c-link"><span class="c-link-icon">📱</span> +91-7842727802</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-left">© 2026 · Venkat Rohith Boggavarapu · Hyderabad, India</div>
+  <div class="footer-links">
+    <a href="mailto:boggavarapurohith26@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/venkat-rohith-boggavarapu" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="#hero">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+function toggleNav(){
+  document.getElementById('navlinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open'));
+});
+
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').style.boxShadow = window.scrollY > 10 ? '0 1px 24px rgba(0,0,0,.35)' : 'none';
+});
+</script>
+</body>
+</html>
